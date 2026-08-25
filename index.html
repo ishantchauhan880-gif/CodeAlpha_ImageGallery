@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pixel Gallery - A modern, responsive, interactive image gallery built with HTML5, CSS3, and Vanilla JavaScript for CodeAlpha Internship Task 1.">
+  <meta name="keywords" content="image gallery, lightbox, responsive gallery, javascript, codealpha, frontend">
+  <meta name="author" content="CodeAlpha Frontend Intern">
+  
+  <title>Pixel Gallery | CodeAlpha Frontend Development</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'><path d='M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v10h14V7H5zm2 8l3.5-4.5 2.5 3 3.5-4.5 3.5 6H7zm2-6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z'/></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== PRELOADER ==================== -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-content">
+      <div class="preloader-spinner">
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+        <div class="spinner-core">
+          <i class="fa-solid fa-camera-retro"></i>
+        </div>
+      </div>
+      <h2 class="preloader-title">Pixel<span class="gradient-text">Gallery</span></h2>
+      <p class="preloader-subtitle">Loading high-resolution visuals...</p>
+    </div>
+  </div>
+
+  <!-- ==================== NAVIGATION / HEADER ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-container">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="brand-logo" aria-label="Pixel Gallery Home">
+        <div class="logo-icon-wrapper">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">Pixel<span class="gradient-text">Gallery</span></span>
+          <span class="logo-badge">CodeAlpha Task 1</span>
+        </div>
+      </a>
+
+      <!-- Header Center: Live Search Bar -->
+      <div class="header-search">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Search nature, tech, travel, tags..." 
+          aria-label="Search images by title or keyword"
+          autocomplete="off"
+        >
+        <button id="clearSearchBtn" class="clear-search-btn" title="Clear search" aria-label="Clear search">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <!-- Favorites Counter Pill -->
+        <button class="action-btn favorites-btn" id="favoritesFilterBtn" title="View Liked Images" aria-label="View Liked Images">
+          <i class="fa-solid fa-heart"></i>
+          <span class="fav-count" id="favoritesCount">0</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="action-btn theme-toggle-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-moon moon-icon"></i>
+          <i class="fa-solid fa-sun sun-icon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-tag">
+        <i class="fa-solid fa-sparkles"></i> Curated Visual Portfolio
+      </div>
+      <h1 class="hero-title">
+        Discover <span class="gradient-text">Stunning Moments</span> Captured Across The Globe
+      </h1>
+      <p class="hero-subtitle">
+        Explore handpicked collections across Nature, Technology, Travel, and Wildlife. Filter by category, view in high resolution, or search your favorite themes.
+      </p>
+
+      <!-- Stats Bar -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" id="totalImagesStat">16</span>
+          <span class="stat-label">Curated Photos</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">4</span>
+          <span class="stat-label">Categories</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">4K</span>
+          <span class="stat-label">Ultra HD</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTROLS / FILTER BAR ==================== -->
+  <section class="controls-section" id="gallerySection">
+    <div class="controls-container">
+      
+      <!-- Category Filter Pills -->
+      <div class="filter-wrapper">
+        <div class="filter-buttons" id="filterButtons" role="tablist" aria-label="Image Category Filters">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+            <i class="fa-solid fa-border-all"></i>
+            <span>All</span>
+            <span class="filter-badge" id="badgeAll">16</span>
+          </button>
+          <button class="filter-btn" data-filter="nature" role="tab" aria-selected="false">
+            <i class="fa-solid fa-mountain-sun"></i>
+            <span>Nature</span>
+            <span class="filter-badge" id="badgeNature">4</span>
+          </button>
+          <button class="filter-btn" data-filter="technology" role="tab" aria-selected="false">
+            <i class="fa-solid fa-microchip"></i>
+            <span>Technology</span>
+            <span class="filter-badge" id="badgeTechnology">4</span>
+          </button>
+          <button class="filter-btn" data-filter="travel" role="tab" aria-selected="false">
+            <i class="fa-solid fa-plane-departure"></i>
+            <span>Travel</span>
+            <span class="filter-badge" id="badgeTravel">4</span>
+          </button>
+          <button class="filter-btn" data-filter="animals" role="tab" aria-selected="false">
+            <i class="fa-solid fa-paw"></i>
+            <span>Animals</span>
+            <span class="filter-badge" id="badgeAnimals">4</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Layout / View Options -->
+      <div class="view-options">
+        <span class="results-count" id="resultsCount">Showing 16 photos</span>
+        <div class="view-toggle">
+          <button class="view-btn active" id="gridDenseBtn" title="Dense Grid" aria-label="Dense Grid View">
+            <i class="fa-solid fa-grip"></i>
+          </button>
+          <button class="view-btn" id="gridWideBtn" title="Wide Cards" aria-label="Wide Cards View">
+            <i class="fa-solid fa-table-cells-large"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== MAIN GALLERY SECTION ==================== -->
+  <main class="gallery-main">
+    <div class="gallery-container">
+      
+      <!-- Dynamic Image Grid -->
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Injected dynamically via script.js -->
+      </div>
+
+      <!-- Empty State (Shown when search/filter returns zero) -->
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <div class="empty-icon-wrap">
+          <i class="fa-solid fa-image-slash"></i>
+        </div>
+        <h3 class="empty-title">No images found</h3>
+        <p class="empty-description" id="emptyMessage">We couldn't find any images matching your criteria. Try searching for something else or reset the filters.</p>
+        <button class="reset-filter-btn" id="resetFilterBtn">
+          <i class="fa-solid fa-rotate-left"></i> Reset Filters
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==================== FULLSCREEN LIGHTBOX MODAL ==================== -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true">
+    
+    <!-- Lightbox Backdrop with Blur -->
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+
+    <div class="lightbox-dialog">
+      
+      <!-- Top Control Bar -->
+      <div class="lightbox-header">
+        <div class="lightbox-info">
+          <span class="lightbox-counter" id="lightboxCounter">01 / 16</span>
+          <div class="lightbox-title-wrap">
+            <h3 class="lightbox-title" id="lightboxTitle">Image Title</h3>
+            <span class="lightbox-category-tag" id="lightboxCategory">Nature</span>
+          </div>
+        </div>
+
+        <div class="lightbox-actions">
+          <!-- Favorite button in modal -->
+          <button class="lb-action-btn" id="lbFavoriteBtn" title="Like photo" aria-label="Like photo">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+          <!-- Download image button -->
+          <button class="lb-action-btn" id="lbDownloadBtn" title="Download HD image" aria-label="Download image">
+            <i class="fa-solid fa-download"></i>
+          </button>
+          <!-- Fullscreen toggle button -->
+          <button class="lb-action-btn" id="lbFullscreenBtn" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+            <i class="fa-solid fa-expand"></i>
+          </button>
+          <!-- Close button -->
+          <button class="lb-action-btn close-btn" id="lbCloseBtn" title="Close (Esc)" aria-label="Close Lightbox">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Lightbox Display Area -->
+      <div class="lightbox-body">
+        
+        <!-- Previous Button -->
+        <button class="lb-nav-btn prev-btn" id="lbPrevBtn" title="Previous (Left Arrow)" aria-label="Previous Image">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <!-- Image Container with Spinner -->
+        <div class="lightbox-image-wrapper" id="lbImageWrapper">
+          <div class="lb-spinner" id="lbSpinner">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+          </div>
+          <img src="" alt="" class="lightbox-image" id="lightboxImage">
+        </div>
+
+        <!-- Next Button -->
+        <button class="lb-nav-btn next-btn" id="lbNextBtn" title="Next (Right Arrow)" aria-label="Next Image">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+      </div>
+
+      <!-- Bottom Details & Thumbnail Carousel -->
+      <div class="lightbox-footer">
+        <div class="lightbox-meta">
+          <p class="lightbox-desc" id="lightboxDesc">Description text will appear here...</p>
+          <div class="lightbox-tags" id="lightboxTags">
+            <!-- Dynamic tags -->
+          </div>
+        </div>
+
+        <!-- Interactive Thumbnails Strip -->
+        <div class="lightbox-thumbs-container">
+          <div class="lightbox-thumbs" id="lightboxThumbs">
+            <!-- Thumbnails injected via script.js -->
+          </div>
+        </div>
+
+        <div class="lightbox-keyboard-hint">
+          <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+          <span><kbd>ESC</kbd> Close</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== SCROLL TO TOP BUTTON ==================== -->
+  <button class="scroll-top-btn" id="scrollTopBtn" title="Scroll to top" aria-label="Scroll to top">
+    <svg class="progress-ring" width="48" height="48" viewBox="0 0 48 48">
+      <circle class="progress-ring-bg" cx="24" cy="24" r="20" />
+      <circle class="progress-ring-circle" id="scrollProgressCircle" cx="24" cy="24" r="20" />
+    </svg>
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Pixel<span class="gradient-text">Gallery</span></span>
+        </div>
+        <p class="footer-tagline">
+          Crafted with pure HTML5, CSS3, & Vanilla JavaScript for <strong>CodeAlpha Frontend Development Internship</strong> – Task 1.
+        </p>
+      </div>
+
+      <div class="footer-badges">
+        <div class="tech-badge"><i class="fa-brands fa-html5"></i> HTML5</div>
+        <div class="tech-badge"><i class="fa-brands fa-css3-alt"></i> CSS3</div>
+        <div class="tech-badge"><i class="fa-brands fa-js"></i> Vanilla JS</div>
+        <div class="tech-badge"><i class="fa-solid fa-mobile-screen"></i> 100% Responsive</div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Pixel Gallery. Built for CodeAlpha Internship Task 1.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
